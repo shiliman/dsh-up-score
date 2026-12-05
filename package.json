@@ -1,0 +1,55 @@
+{
+  "name": "dsh-up-score",
+  "version": "0.1.1",
+  "type": "module",
+  "description": "B站 UP 主打分服务：把每轮刷到的事实记下来，按你写的规则加减分，给「谁值得优先看」一个可解释的排序。只读事实、不改任何插件。",
+  "license": "MIT",
+  "author": "shiliman",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shiliman/dsh-up-score.git"
+  },
+  "homepage": "https://github.com/shiliman/dsh-up-score",
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "bilibili",
+    "up-score",
+    "ranking"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "lib/client.js",
+    "lib/criteria.mjs",
+    "lib/routes.mjs",
+    "lib/score.mjs",
+    "lib/store.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check lib/criteria.mjs && node --check lib/score.mjs && node --check lib/store.mjs && node --check lib/routes.mjs && node --check lib/client.js",
+    "test": "node test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

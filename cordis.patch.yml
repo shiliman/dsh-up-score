@@ -1,0 +1,4 @@
+- insert:
+    - id: up-score
+      name: dsh-up-score
+      config: {}
