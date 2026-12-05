@@ -1,8 +1,8 @@
 {
   "name": "dsh-up-score",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
-  "description": "B站 UP 主打分服务：把每轮刷到的事实记下来，按你写的规则加减分，给「谁值得优先看」一个可解释的排序。只读事实、不改任何插件。",
+  "description": "UP 秤：B站 UP 主打分服务——把每轮刷到的事实记下来，按你写的规则加减分，给「谁值得优先看」一个可解释的排序。只读事实、不改任何插件。",
   "license": "MIT",
   "author": "shiliman",
   "repository": {
