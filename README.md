@@ -96,6 +96,27 @@ UP 分       = Σ(每条视频分 × 0.5^(距今天数 / 90))
 
 如果那个分支完全没有事件能力，也可以直接往 `events.jsonl` 追加一行（`source` 填它自己的名字），格式见 `data` 一节。
 
+### 二档适配器：已经在设置页里了
+
+设置 → UP 秤 最下面有一块「从别的刷流插件导入」。它做的事就是上表第二档：
+
+- 扫 `~/.dsh/plugins` 与 `~/.dsh/storages` 下的 JSON（≤256KB、最多 3 层），找形如 `watchUids` / `upList` / `specialUps` / `redstoneUps` 的数组；
+- 每项归一化成「uid 或名字」，写成一条 `verdict: "seed"` 的事实，默认规则「从别的插件导入」给 **+6**；
+- 幂等：同一条名单重复导入只加一次；**只读对方的文件，不写回、不改对方的配置、不装任何东西**；
+- 扫不到就显示「没扫到名单」，装了带名单的插件之后重新打开这一页即可。
+
+命令行走同一个入口：
+
+```bash
+# 看有哪些名单可导
+curl -s http://127.0.0.1:<端口>/up-score/adapters
+# 导入其中一个（id 用上一条返回的 id）
+curl -s -X POST http://127.0.0.1:<端口>/up-score/adapters-import \
+  -H 'content-type: application/json' -d '{"id":"dsh-bili-models-legacy/config.json"}'
+```
+
+导入的结果只会改变「优先看谁」的排序，不会让那张名单从此被本插件接管——对方的配置仍然是对方的。
+
 ## 数据在哪
 
 ```
